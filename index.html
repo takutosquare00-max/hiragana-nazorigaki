@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ひらがな ひつじゅん 学習プリント</title>
+<title>ひらがな ひつじゅん がくしゅう プリント</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -138,15 +138,15 @@
 <h1>ひらがな ひつじゅん</h1>
 
 <div class="category-tabs" id="categoryTabs">
-  <button class="category-tab active" onclick="setCategory('sei')">清音</button>
-  <button class="category-tab" onclick="setCategory('dakuten')">濁点・半濁点</button>
-  <button class="category-tab" onclick="setCategory('sokuon')">促音</button>
-  <button class="category-tab" onclick="setCategory('yoon')">拗音</button>
+  <button class="category-tab active" onclick="setCategory('sei')">せいおん</button>
+  <button class="category-tab" onclick="setCategory('dakuten')">だくてん・はんだくてん</button>
+  <button class="category-tab" onclick="setCategory('sokuon')">そくおん</button>
+  <button class="category-tab" onclick="setCategory('yoon')">ようおん</button>
   <button class="category-tab" id="summaryTab" onclick="setCategory('summary')">まとめ</button>
 </div>
 
 <div class="mode-tabs">
-  <button class="mode-tab active" id="learnModeBtn" onclick="setMode('learn')">学習モード</button>
+  <button class="mode-tab active" id="learnModeBtn" onclick="setMode('learn')">がくしゅうモード</button>
   <button class="mode-tab" id="quizModeBtn" onclick="setMode('quiz')">クイズモード</button>
   <button class="mode-tab" onclick="shuffleGojuonTable()">シャッフル</button>
 </div>
@@ -160,14 +160,14 @@
       <p class="big-char" id="charDisplay">あ</p>
       <p class="stroke-count" id="strokeCount">-</p>
       <div class="btn-row" style="margin-top:10px;">
-        <button class="btn btn-prev" onclick="prevChar()">◀ 前</button>
-        <button class="btn btn-next" onclick="nextChar()">次 ▶</button>
+        <button class="btn btn-prev" onclick="prevChar()">◀ まえ</button>
+        <button class="btn btn-next" onclick="nextChar()">つぎ ▶</button>
       </div>
     </div>
     <div class="stroke-order-panel">
       <h2>ひつじゅん・アニメーション・れんしゅう（なぞりがきプリント）</h2>
       <p style="font-size:.85rem;color:#777;margin-bottom:8px;">hiragana_nazorigaki2015.pdf より</p>
-      <p id="nazorigakiNoImage" style="display:none;padding:40px;color:#999;font-size:1rem;">この文字のなぞりがきはありません</p>
+      <p id="nazorigakiNoImage" style="display:none;padding:40px;color:#999;font-size:1rem;">この もじのなぞりがきはありません</p>
       <div id="nazorigakiSection">
         <div class="nazorigaki-img-wrap" id="nazorigakiWrap">
           <img id="nazorigakiImg" src="nazorigaki_images/page-01.png" alt="ひつじゅん・れんしゅう なぞりがき" draggable="false" />
@@ -183,16 +183,16 @@
 
 <div class="quiz-panel" id="quizArea">
   <h2>ひらがなクイズ</h2>
-  <p class="quiz-score" id="quizScore">正解: 0 / 0</p>
+  <p class="quiz-score" id="quizScore">せいかい: 0 / 0</p>
   <p class="quiz-question" id="quizQuestion">あ</p>
   <p class="quiz-feedback" id="quizFeedback">&nbsp;</p>
   <div class="quiz-choices" id="quizChoices"></div>
   <div class="btn-row" style="margin-top:14px;">
-    <button class="btn btn-next" id="btnNextQuiz" onclick="nextQuiz()" style="display:none;">次の問題 ▶</button>
+    <button class="btn btn-next" id="btnNextQuiz" onclick="nextQuiz()" style="display:none;">つぎの もんだい ▶</button>
   </div>
 </div>
 
-<footer>ひらがな ひつじゅん 学習プリント ― © <a href="https://happylilac.net/" target="_blank" rel="noopener" style="color:#999;">ちびむすドリル</a> ｜ <a href="hiragana_nazorigaki2015.pdf" target="_blank" style="color:#999;">PDF版（なぞりがき）</a></footer>
+<footer>ひらがな ひつじゅん がくしゅう プリント ― © <a href="https://happylilac.net/" target="_blank" rel="noopener" style="color:#999;">ちびむすドリル</a> ｜ <a href="hiragana_nazorigaki2015.pdf" target="_blank" style="color:#999;">PDFばん（なぞりがき）</a></footer>
 <script>
 // ======================================================
 //  ひらがな ひつじゅん 学習プリント
@@ -243,7 +243,7 @@ const DAKUTEN_ROWS = [
 ];
 
 // 促音
-const SOKUON = [{ch:'っ',rom:'(促音)'}];
+const SOKUON = [{ch:'っ',rom:'(そくおん)'}];
 const SOKUON_ROWS = [['っ']];
 
 // 拗音
@@ -296,10 +296,10 @@ function getNazorigakiPageNumber() {
 // ============================================================
 function updateCategoryTabsActive() {
   document.querySelectorAll('.category-tab').forEach(t => {
-    const isSei = t.textContent === '清音';
-    const isDakuten = t.textContent === '濁点・半濁点';
-    const isSokuon = t.textContent === '促音';
-    const isYoon = t.textContent === '拗音';
+    const isSei = t.textContent === 'せいおん';
+    const isDakuten = t.textContent === 'だくてん・はんだくてん';
+    const isSokuon = t.textContent === 'そくおん';
+    const isYoon = t.textContent === 'ようおん';
     const isSummary = t.textContent === 'まとめ';
     t.classList.toggle('active',
       (currentCategory === 'sei' && isSei) || (currentCategory === 'dakuten' && isDakuten) ||
@@ -309,7 +309,7 @@ function updateCategoryTabsActive() {
 }
 
 function updateModeDisplay() {
-  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.textContent.includes(mode==='learn'?'学習':'クイズ')));
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.textContent.includes(mode==='learn'?'がくしゅう':'クイズ')));
   document.getElementById('learnArea').style.display = mode==='learn' ? 'block' : 'none';
   document.getElementById('quizArea').style.display = mode==='quiz' ? 'block' : 'none';
 }
@@ -513,7 +513,7 @@ function nextQuiz() {
   else { question=rom; answer=ch; pool=list.map(h=>h.ch); }
   const choices = genChoices(answer, pool);
   document.getElementById('quizQuestion').textContent = question;
-  document.getElementById('quizScore').textContent = `正解: ${quizCorrect} / ${quizTotal}`;
+  document.getElementById('quizScore').textContent = `せいかい: ${quizCorrect} / ${quizTotal}`;
   const div = document.getElementById('quizChoices');
   div.innerHTML = '';
   choices.forEach(c => {
@@ -532,11 +532,11 @@ function shuffle(a) { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.ra
 function checkAnswer(btn, sel, cor) {
   if (quizAnswered) return;
   quizAnswered = true; quizTotal++;
-  if (sel===cor) { quizCorrect++; btn.classList.add('correct'); document.getElementById('quizFeedback').textContent='⭕ 正解！'; document.getElementById('quizFeedback').style.color='#4caf50'; }
-  else { btn.classList.add('wrong'); document.getElementById('quizFeedback').textContent=`❌ 不正解… 正解は「${cor}」`; document.getElementById('quizFeedback').style.color='#f44336';
+  if (sel===cor) { quizCorrect++; btn.classList.add('correct'); document.getElementById('quizFeedback').textContent='⭕ せいかい！'; document.getElementById('quizFeedback').style.color='#4caf50'; }
+  else { btn.classList.add('wrong'); document.getElementById('quizFeedback').textContent=`❌ ふせいかい… せいかいは「${cor}」`; document.getElementById('quizFeedback').style.color='#f44336';
     document.querySelectorAll('.quiz-choice').forEach(b=>{ if(b.textContent===cor) b.classList.add('correct'); });
   }
-  document.getElementById('quizScore').textContent=`正解: ${quizCorrect} / ${quizTotal}`;
+  document.getElementById('quizScore').textContent=`せいかい: ${quizCorrect} / ${quizTotal}`;
   document.getElementById('btnNextQuiz').style.display='inline-block';
 }
 
